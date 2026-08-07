@@ -44,7 +44,8 @@ public final class JsonHelper {
      * @return Integer
      */
     public static Integer toInteger(JsonValue val) {
-        if(val.toString().equals("N/A")){
+        String value = toString(val);
+        if ("N/A".equals(value) || "null".equals(value)) {
             return Chara.HP_N_A;
         }
         if (val instanceof JsonNumber) {

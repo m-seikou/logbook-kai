@@ -759,8 +759,8 @@ public class PhaseState {
         for (int i = 0, s = b.getFMaxhps().size(); i < s; i++) {
             if (b.getFMaxhps().get(i) == null) {
                 //潜水(空)マス対応
-                this.afterEnemy.get(i).setMaxhp(0);
-                this.afterEnemy.get(i).setNowhp(0);
+                this.afterEnemy.get(i).setMaxhp(Chara.HP_N_A);
+                this.afterEnemy.get(i).setNowhp(Chara.HP_N_A);
             }
             if (b.getFMaxhps().get(i) == -1) {
                 continue;
