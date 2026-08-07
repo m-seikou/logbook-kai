@@ -8,22 +8,12 @@ import java.util.Optional;
 import java.util.StringJoiner;
 import java.util.function.Function;
 
-import logbook.bean.BattleLog;
-import logbook.bean.BattleResult;
-import logbook.bean.BattleTypes;
+import logbook.bean.*;
 import logbook.bean.BattleTypes.ICombinedBattle;
 import logbook.bean.BattleTypes.ICombinedEcBattle;
 import logbook.bean.BattleTypes.IFormation;
 import logbook.bean.BattleTypes.Kouku;
 import logbook.bean.BattleTypes.Stage1;
-import logbook.bean.MapStartNext;
-import logbook.bean.Ship;
-import logbook.bean.ShipMst;
-import logbook.bean.ShipMstCollection;
-import logbook.bean.SlotitemMst;
-import logbook.bean.SlotitemMstCollection;
-import logbook.bean.UseitemMst;
-import logbook.bean.UseitemMstCollection;
 import logbook.internal.Ships;
 
 /**
@@ -168,8 +158,7 @@ public class BattleResultLogFormat extends LogFormatBase<BattleLog> {
                     Ship ship = friendFleet.get(i);
                     if (ship != null) {
                         format.味方艦[i + 6] = Ships.toName(ship);
-                        format.味方艦HP[i + 6] = combinedBattle.getFNowhpsCombined().get(i) + "/"
-                                + combinedBattle.getFMaxhpsCombined().get(i);
+                        format.味方艦HP[i + 6] = hpText(combinedBattle.getFNowhpsCombined().get(i), combinedBattle.getFMaxhpsCombined().get(i));
                     }
                 }
             }
@@ -191,7 +180,7 @@ public class BattleResultLogFormat extends LogFormatBase<BattleLog> {
                         name = shipMst.getName() + "(" + flagship + ")";
                     }
                     format.敵艦[i] = name;
-                    format.敵艦HP[i] = battle.getENowhps().get(i) + "/" + battle.getEMaxhps().get(i);
+                    format.敵艦HP[i] = hpText(battle.getENowhps().get(i),battle.getEMaxhps().get(i));
                 }
             }
         }
@@ -212,8 +201,10 @@ public class BattleResultLogFormat extends LogFormatBase<BattleLog> {
                             name = shipMst.getName() + "(" + flagship + ")";
                         }
                         format.敵艦[i + 6] = name;
-                        format.敵艦HP[i + 6] = ((ICombinedEcBattle) battle).getENowhpsCombined().get(i) + "/"
-                                + ((ICombinedEcBattle) battle).getEMaxhpsCombined().get(i);
+                        format.敵艦HP[i + 6] = hpText(
+                                ((ICombinedEcBattle) battle).getENowhpsCombined().get(i),
+                                ((ICombinedEcBattle) battle).getEMaxhpsCombined().get(i)
+                        );
                     }
                 }
             }
@@ -239,6 +230,14 @@ public class BattleResultLogFormat extends LogFormatBase<BattleLog> {
         return format.toString();
     }
 
+    private String hpText(Integer nowHp,Integer maxHp){
+        if(Objects.equals(nowHp, Chara.HP_N_A) || Objects.equals(maxHp, Chara.HP_N_A))
+        {
+            return "N/A";
+        }else{
+            return nowHp + "/" + maxHp;
+        }
+    }
     private static class Format {
         String 日付 = "";
         String 海域 = "";

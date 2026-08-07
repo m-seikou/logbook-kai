@@ -149,7 +149,7 @@ public final class JsonHelper {
      */
     public static List<Long> checkedToLongList(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toList(val, JsonHelper::toLong);
+            return toList((JsonArray) val, JsonHelper::toLong);
         }
         return Collections.emptyList();
     }
@@ -175,7 +175,7 @@ public final class JsonHelper {
      */
     public static List<Integer> checkedToIntegerList(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toList(val, JsonHelper::toInteger);
+            return toList((JsonArray) val, JsonHelper::toInteger);
         }
         return Collections.emptyList();
     }
@@ -201,7 +201,7 @@ public final class JsonHelper {
      */
     public static List<Double> checkedToDoubleList(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toList(val, JsonHelper::toDouble);
+            return toList((JsonArray) val, JsonHelper::toDouble);
         }
         return Collections.emptyList();
     }
@@ -227,7 +227,7 @@ public final class JsonHelper {
      */
     public static List<BigDecimal> checkedToBigDecimalList(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toList(val, JsonHelper::toBigDecimal);
+            return toList((JsonArray) val, JsonHelper::toBigDecimal);
         }
         return Collections.emptyList();
     }
@@ -251,7 +251,7 @@ public final class JsonHelper {
      */
     public static List<String> checkedToStringList(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toList(val, JsonHelper::toString);
+            return toList((JsonArray) val, JsonHelper::toString);
         }
         return Collections.emptyList();
     }
@@ -277,7 +277,7 @@ public final class JsonHelper {
      */
     public static Set<Long> checkedToLongSet(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toSet(val, JsonHelper::toLong);
+            return toSet((JsonArray) val, JsonHelper::toLong);
         }
         return Collections.emptySet();
     }
@@ -303,7 +303,7 @@ public final class JsonHelper {
      */
     public static Set<Integer> checkedToIntegerSet(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toSet(val, JsonHelper::toInteger);
+            return toSet((JsonArray) val, JsonHelper::toInteger);
         }
         return Collections.emptySet();
     }
@@ -329,7 +329,7 @@ public final class JsonHelper {
      */
     public static Set<Double> checkedToDoubleSet(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toSet(val, JsonHelper::toDouble);
+            return toSet((JsonArray) val, JsonHelper::toDouble);
         }
         return Collections.emptySet();
     }
@@ -355,7 +355,7 @@ public final class JsonHelper {
      */
     public static Set<BigDecimal> checkedToBigDecimalSet(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toSet(val, JsonHelper::toBigDecimal);
+            return toSet((JsonArray) val, JsonHelper::toBigDecimal);
         }
         return Collections.emptySet();
     }
@@ -379,7 +379,7 @@ public final class JsonHelper {
      */
     public static Set<String> checkedToStringSet(JsonValue val) {
         if (val instanceof JsonArray) {
-            return toSet(val, JsonHelper::toString);
+            return toSet((JsonArray) val, JsonHelper::toString);
         }
         return Collections.emptySet();
     }
@@ -553,7 +553,7 @@ public final class JsonHelper {
      */
     public static class Bind {
 
-        private final JsonObject json;
+        private JsonObject json;
 
         private BindListener listener;
 
@@ -603,44 +603,48 @@ public final class JsonHelper {
         /**
          * keyで取得したJsonValueをList<Integer>に変換したものをconsumerへ設定します<br>
          *
+         * @param <T> JsonObject#get(Object) の戻り値の型
          * @param key JsonObjectから取得するキー
          * @param consumer List<Integer>を消費するConsumer
          * @return {@link Bind}
          */
-        public Bind setIntegerList(String key, Consumer<List<Integer>> consumer) {
+        public <T extends JsonArray> Bind setIntegerList(String key, Consumer<List<Integer>> consumer) {
             return this.set(key, consumer, JsonHelper::toIntegerList);
         }
 
         /**
          * keyで取得したJsonValueをList<Long>に変換したものをconsumerへ設定します<br>
          *
+         * @param <T> JsonObject#get(Object) の戻り値の型
          * @param key JsonObjectから取得するキー
          * @param consumer List<Long>を消費するConsumer
          * @return {@link Bind}
          */
-        public Bind setLongList(String key, Consumer<List<Long>> consumer) {
+        public <T extends JsonArray> Bind setLongList(String key, Consumer<List<Long>> consumer) {
             return this.set(key, consumer, JsonHelper::toLongList);
         }
 
         /**
          * keyで取得したJsonValueをList<Double>に変換したものをconsumerへ設定します<br>
          *
+         * @param <T> JsonObject#get(Object) の戻り値の型
          * @param key JsonObjectから取得するキー
          * @param consumer List<Double>を消費するConsumer
          * @return {@link Bind}
          */
-        public Bind setDoubleList(String key, Consumer<List<Double>> consumer) {
+        public <T extends JsonArray> Bind setDoubleList(String key, Consumer<List<Double>> consumer) {
             return this.set(key, consumer, JsonHelper::toDoubleList);
         }
 
         /**
          * keyで取得したJsonValueをList<String>に変換したものをconsumerへ設定します<br>
          *
+         * @param <T> JsonObject#get(Object) の戻り値の型
          * @param key JsonObjectから取得するキー
          * @param consumer List<Integer>を消費するConsumer
          * @return {@link Bind}
          */
-        public Bind setStringList(String key, Consumer<List<String>> consumer) {
+        public <T extends JsonArray> Bind setStringList(String key, Consumer<List<String>> consumer) {
             return this.set(key, consumer, JsonHelper::toStringList);
         }
 
@@ -714,7 +718,7 @@ public final class JsonHelper {
     /**
      * {@link Bind}によって設定される値を監視するためのリスナー
      */
-    public interface BindListener {
+    public static interface BindListener {
 
         /**
          * 設定される値を監視します
