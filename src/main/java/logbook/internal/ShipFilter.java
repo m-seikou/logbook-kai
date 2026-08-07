@@ -23,7 +23,7 @@ import lombok.Builder;
 public interface ShipFilter extends Predicate<ShipItem> {
 
     @Builder
-    public static class TypeFilter implements ShipFilter {
+    class TypeFilter implements ShipFilter {
 
         /** 艦種 */
         private Set<String> types;
@@ -37,7 +37,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class CondFilter implements ShipFilter {
+    class CondFilter implements ShipFilter {
 
         /** コンディション */
         private int conditionValue;
@@ -54,7 +54,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class LevelFilter implements ShipFilter {
+    class LevelFilter implements ShipFilter {
 
         /** レベル */
         private int levelValue;
@@ -71,7 +71,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class LabelFilter implements ShipFilter {
+    class LabelFilter implements ShipFilter {
         public static String NO_LABEL = "";
 
         /** ラベル */
@@ -90,7 +90,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class SlotExFilter implements ShipFilter {
+    class SlotExFilter implements ShipFilter {
 
         /** 補強増設 */
         private boolean slotEx;
@@ -104,7 +104,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class TextFilter implements ShipFilter {
+    class TextFilter implements ShipFilter {
 
         /** テキスト */
         private String text;
@@ -119,7 +119,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
                     .getSlotitemMap();
             List<Supplier<String>> texts = Arrays.asList(
                     () -> Ships.shipMst(ship.getShip()).map(ShipMst::getName).orElse(""),
-                    () -> ship.getType(),
+                    ship::getType,
                     () -> Items.slotitemMst(itemMap.get(ship.getSlot1())).map(SlotitemMst::getName).orElse(""),
                     () -> Items.slotitemMst(itemMap.get(ship.getSlot2())).map(SlotitemMst::getName).orElse(""),
                     () -> Items.slotitemMst(itemMap.get(ship.getSlot3())).map(SlotitemMst::getName).orElse(""),
@@ -136,7 +136,7 @@ public interface ShipFilter extends Predicate<ShipItem> {
     }
 
     @Builder
-    public static class MissionFilter implements ShipFilter {
+    class MissionFilter implements ShipFilter {
 
         /** 遠征 */
         private boolean mission;
