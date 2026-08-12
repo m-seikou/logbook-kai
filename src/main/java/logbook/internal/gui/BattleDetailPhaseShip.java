@@ -21,13 +21,13 @@ import logbook.internal.Ships;
 public class BattleDetailPhaseShip extends HBox {
 
     /** キャラクター */
-    private Chara chara;
+    private final Chara chara;
 
     /** 装備Map */
-    private Map<Integer, SlotItem> itemMap;
+    private final Map<Integer, SlotItem> itemMap;
 
     /** 退避艦IDスナップショット */
-    private Set<Integer> escape;
+    private final Set<Integer> escape;
 
     /** キャラクター画像 */
     @FXML

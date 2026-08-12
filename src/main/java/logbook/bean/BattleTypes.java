@@ -1918,7 +1918,7 @@ public class BattleTypes {
 
         private final String name;
 
-        private SortieAtType(String name) {
+        SortieAtType(String name) {
             this.name = name;
         }
 
@@ -1978,6 +1978,7 @@ public class BattleTypes {
                 case やまむさタッチ:
                 case 大和タッチ:
                 case 潜水艦隊攻撃:
+                case リシュタッチ:
                     return true;
                 default:
                     return false;
@@ -2054,7 +2055,7 @@ public class BattleTypes {
 
         private final String name;
 
-        private MidnightSpList(String name) {
+        MidnightSpList(String name) {
             this.name = name;
         }
 

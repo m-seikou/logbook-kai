@@ -79,7 +79,7 @@ public class CalcExpSeaAreaEditorController extends WindowController {
     }
 
     @FXML
-    void add(ActionEvent event) {
+    void add() {
         SeaAreaExpItem item = new SeaAreaExpItem();
         item.setName("新しい海域");
         item.setExp(100);
@@ -128,10 +128,10 @@ public class CalcExpSeaAreaEditorController extends WindowController {
     public static class SeaAreaExpItem {
 
         /** 海域 */
-        private StringProperty name = new SimpleStringProperty();
+        private final StringProperty name = new SimpleStringProperty();
 
         /** 海域Exp */
-        private IntegerProperty exp = new SimpleIntegerProperty();
+        private final IntegerProperty exp = new SimpleIntegerProperty();
 
         /**
          * 海域を取得します。

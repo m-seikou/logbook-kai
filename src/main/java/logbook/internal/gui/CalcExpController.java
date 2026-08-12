@@ -117,10 +117,10 @@ public class CalcExpController extends WindowController {
     private TableColumn<ShortageShipItem, Integer> afterLv;
 
     /** 艦娘のコンボボックスに表示する */
-    private ObservableList<ShipWrapper> ships = FXCollections.observableArrayList();
+    private final ObservableList<ShipWrapper> ships = FXCollections.observableArrayList();
 
     /** 改装レベル不足の艦娘 */
-    private ObservableList<ShortageShipItem> item = FXCollections.observableArrayList();
+    private final ObservableList<ShortageShipItem> item = FXCollections.observableArrayList();
 
     /** 今の経験値 */
     private int nowExpValue;
@@ -132,9 +132,7 @@ public class CalcExpController extends WindowController {
     void initialize() {
         // SplitPaneの分割サイズ
         Timeline x = new Timeline();
-        x.getKeyFrames().add(new KeyFrame(Duration.millis(1), (e) -> {
-            Tools.Controls.setSplitWidth(this.splitPane, this.getClass() + "#" + "splitPane");
-        }));
+        x.getKeyFrames().add(new KeyFrame(Duration.millis(1), (e) -> Tools.Controls.setSplitWidth(this.splitPane, this.getClass() + "#" + "splitPane")));
         x.play();
         // Spinnerに最小値最大値現在値を設定
         this.nowLv.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, ExpTable.maxLv(), 1, 1));
@@ -162,22 +160,22 @@ public class CalcExpController extends WindowController {
         // イベントリスナー
         this.shipList.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((ChangeListener<ShipWrapper>) this::changeShip);
+                .addListener(this::changeShip);
         this.nowLv.getValueFactory()
                 .valueProperty()
-                .addListener((ChangeListener<Integer>) this::changeNowLv);
+                .addListener(this::changeNowLv);
         this.goalLv.getValueFactory()
                 .valueProperty()
-                .addListener((ChangeListener<Integer>) this::changeGoalLv);
+                .addListener(this::changeGoalLv);
         this.sea.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((ChangeListener<AppSeaAreaExp>) (ov, o, n) -> this.changeSeaArea());
+                .addListener((ov, o, n) -> this.changeSeaArea());
         this.rank.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((ChangeListener<Rank>) (ov, o, n) -> this.update());
+                .addListener((ov, o, n) -> this.update());
         this.shortageShip.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((ChangeListener<ShortageShipItem>) this::changeShip);
+                .addListener(this::changeShip);
 
         // 旗艦ID
         Integer flagShipId = DeckPortCollection.get()
@@ -233,9 +231,13 @@ public class CalcExpController extends WindowController {
     @FXML
     void edit(ActionEvent event) {
         try {
-            InternalFXMLLoader.showWindow("logbook/gui/calc_exp_area.fxml", this.getWindow(), "海域編集", c -> {
-                ((CalcExpSeaAreaEditorController) c).setApply(this::seaAreaList);
-            }, null);
+            InternalFXMLLoader.showWindow(
+                    "logbook/gui/calc_exp_area.fxml",
+                    this.getWindow(),
+                    "海域編集",
+                    c -> ((CalcExpSeaAreaEditorController) c).setApply(this::seaAreaList),
+                    null
+            );
         } catch (Exception ex) {
             LoggerHolder.get().error("資材チャートの初期化に失敗しました", ex);
         }
@@ -457,7 +459,7 @@ public class CalcExpController extends WindowController {
             double per = ((double) nowExpValue - ExpTable.get().get(nowLvValue))
                     / ((double) ExpTable.get().get(nowLvValue + 1) - ExpTable.get().get(nowLvValue));
 
-            now.getData().add(new XYChart.Data<Number, Number>(nowLvValue + per, nowExpValue));
+            now.getData().add(new XYChart.Data<>(nowLvValue + per, nowExpValue));
         }
 
         this.expChart.getData().clear();
@@ -487,12 +489,12 @@ public class CalcExpController extends WindowController {
     /**
      * 必要経験値を1回あたりの経験値で割った数値を計算します。端数は切り上げされます
      *
-     * @param needexp 必要経験値
+     * @param needExp 必要経験値
      * @param exp 1回あたりの経験値
-     * @return
+     * @return int
      */
-    private static int getCount(int needexp, int exp) {
-        return BigDecimal.valueOf(needexp).divide(BigDecimal.valueOf(exp), RoundingMode.CEILING)
+    private static int getCount(int needExp, int exp) {
+        return BigDecimal.valueOf(needExp).divide(BigDecimal.valueOf(exp), RoundingMode.CEILING)
                 .intValue();
     }
 
@@ -524,7 +526,7 @@ public class CalcExpController extends WindowController {
     private static class ShipWrapper {
 
         /** 艦娘 */
-        private Ship ship;
+        private final Ship ship;
 
         public ShipWrapper(Ship ship) {
             this.ship = ship;

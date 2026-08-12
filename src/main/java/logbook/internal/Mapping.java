@@ -20,10 +20,10 @@ import logbook.plugin.PluginServices;
  */
 public class Mapping {
 
-    private static Mapping INSTANCE = new Mapping();
+    private static final Mapping INSTANCE = new Mapping();
 
     /** セルNoと記号のマッピング*/
-    private Map<String, String> mapping;
+    private final Map<String, String> mapping;
 
     private Mapping() {
         InputStream is = PluginServices.getResourceAsStream("logbook/map/mapping.json");
@@ -72,7 +72,7 @@ public class Mapping {
      * @return 対象セルの記号
      */
     public static String getCell(Integer mapareaId, Integer mapinfoNo, Integer no) {
-        String key = String.valueOf(mapareaId) + "-" + String.valueOf(mapinfoNo) + "-" + String.valueOf(no);
+        String key = mapareaId + "-" + mapinfoNo + "-" + no;
         String ret = INSTANCE.getMapping().get(key);
         if (ret == null) {
             return String.valueOf(no);

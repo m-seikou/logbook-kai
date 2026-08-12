@@ -29,7 +29,6 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.chart.PieChart;
@@ -335,8 +334,8 @@ public class BattleLogController extends WindowController {
     @FXML
     void initialize() {
         try {
-            TableTool.setVisible(this.detail, this.getClass().toString() + "#" + "detail");
-            TableTool.setVisible(this.aggregate, this.getClass().toString() + "#" + "aggregate");
+            TableTool.setVisible(this.detail, this.getClass() + "#" + "detail");
+            TableTool.setVisible(this.aggregate, this.getClass() + "#" + "aggregate");
             // SplitPaneの分割サイズ
             Timeline x = new Timeline();
             x.getKeyFrames().add(new KeyFrame(Duration.millis(1), (e) -> {
@@ -370,10 +369,13 @@ public class BattleLogController extends WindowController {
                         BattleLog log = BattleLogs.readByDateString(d.getDate());
                         if (log != null) {
                             try {
-                                InternalFXMLLoader.showWindow("logbook/gui/battle_detail.fxml", this.getWindow(),
-                                        "戦闘ログ", c -> {
-                                            ((BattleDetail) c).setData(log);
-                                        }, null);
+                                InternalFXMLLoader.showWindow(
+                                        "logbook/gui/battle_detail.fxml",
+                                        this.getWindow(),
+                                        "戦闘ログ",
+                                        c -> ((BattleDetail) c).setData(log),
+                                        null
+                                );
                             } catch (Exception ex) {
                                 LoggerHolder.get().error("詳細の表示に失敗しました", ex);
                             }
@@ -410,7 +412,7 @@ public class BattleLogController extends WindowController {
 
             // 統計
             // ルート要素(非表示)
-            TreeItem<BattleLogCollect> root = new TreeItem<BattleLogCollect>(new BattleLogCollect());
+            TreeItem<BattleLogCollect> root = new TreeItem<>(new BattleLogCollect());
             this.collect.setRoot(root);
             this.collect.setSortPolicy((param) -> {
                 // 最上位（root直下=集計単位）はいじらない
@@ -482,7 +484,7 @@ public class BattleLogController extends WindowController {
 
             loadConfig();
 
-            TreeTableTool.setVisible(this.collect, this.getClass().toString() + "#" + "collect");
+            TreeTableTool.setVisible(this.collect, this.getClass() + "#" + "collect");
         } catch (Exception e) {
             LoggerHolder.get().error("FXMLの初期化に失敗しました", e);
         }
@@ -533,7 +535,7 @@ public class BattleLogController extends WindowController {
         unitRootValue.setUnit(unit.getName());
         unitRootValue.setCollectUnit(unit);
 
-        TreeItem<BattleLogCollect> unitRoot = new TreeItem<BattleLogCollect>(unitRootValue);
+        TreeItem<BattleLogCollect> unitRoot = new TreeItem<>(unitRootValue);
         unitRoot.setExpanded(true);
 
         // ボス
@@ -542,7 +544,7 @@ public class BattleLogController extends WindowController {
         bossValue.setCollectUnit(unit);
         bossValue.setBoss(true);
 
-        TreeItem<BattleLogCollect> boss = new TreeItem<BattleLogCollect>(bossValue);
+        TreeItem<BattleLogCollect> boss = new TreeItem<>(bossValue);
         unitRoot.getChildren().add(boss);
 
         // 海域の名前
@@ -569,7 +571,7 @@ public class BattleLogController extends WindowController {
             areaValue.setAreaShortName(name.get2());
             areaValue.setAreaSortOrder(name.get3());
 
-            TreeItem<BattleLogCollect> areaRoot = new TreeItem<BattleLogCollect>(areaValue);
+            TreeItem<BattleLogCollect> areaRoot = new TreeItem<>(areaValue);
 
             // 海域ボス
             BattleLogCollect areaBossValue = BattleLogs.collect(list, name.get2(), true);
@@ -595,7 +597,7 @@ public class BattleLogController extends WindowController {
      * ログの更新
      */
     @FXML
-    void reloadAction(ActionEvent event) {
+    void reloadAction() {
         int selectedIndex = this.collect.getSelectionModel().getSelectedIndex();
         // 中身をクリア
         this.collect.getRoot().getChildren().clear();
@@ -624,21 +626,19 @@ public class BattleLogController extends WindowController {
      * ビューの状態を復元
      */
     private void loadConfig() {
-        Optional.ofNullable(AppViewConfig.get().getBattleLogConfig()).ifPresent(config -> {
-            Optional.ofNullable(config.getCustomUnits()).ifPresent(units -> units.stream().forEach(u -> {
-                BattleLogs.CustomUnit unit = new BattleLogs.CustomUnit(LocalDate.ofEpochDay(u.getFrom()), LocalDate.ofEpochDay(u.getTo()));
-                this.logMap.put(unit, BattleLogs.readSimpleLog(unit));
-                this.addTree(unit);
-                this.userUnit.add(unit);
-            }));
-        });
+        Optional.ofNullable(AppViewConfig.get().getBattleLogConfig()).flatMap(config -> Optional.ofNullable(config.getCustomUnits())).ifPresent(units -> units.forEach(u -> {
+            BattleLogs.CustomUnit unit = new BattleLogs.CustomUnit(LocalDate.ofEpochDay(u.getFrom()), LocalDate.ofEpochDay(u.getTo()));
+            this.logMap.put(unit, BattleLogs.readSimpleLog(unit));
+            this.addTree(unit);
+            this.userUnit.add(unit);
+        }));
     }
 
     /**
      * 集計の追加
      */
     @FXML
-    void addUnitAction(ActionEvent event) {
+    void addUnitAction() {
         UnitDialog dialog = new UnitDialog();
 
         Alert alert = new Alert(Alert.AlertType.NONE);
@@ -662,7 +662,7 @@ public class BattleLogController extends WindowController {
      * 集計の追加
      */
     @FXML
-    void removeUnitAction(ActionEvent event) {
+    void removeUnitAction() {
         TreeItem<BattleLogCollect> item = this.collect.getSelectionModel().getSelectedItem();
         if (item != null && this.userUnit.contains(item.getValue().getCollectUnit()) && this.collect.getRoot().getChildren().contains(item)) {
             Tools.Controls.alert(Alert.AlertType.CONFIRMATION, "削除", "集計(" + item.getValue().getUnit() + ")を削除してよろしいですか？", this.getWindow())
@@ -715,7 +715,7 @@ public class BattleLogController extends WindowController {
     @FXML
     void columnVisibleDetail() {
         try {
-            TableTool.showVisibleSetting(this.detail, this.getClass().toString() + "#" + "detail", this.getWindow());
+            TableTool.showVisibleSetting(this.detail, this.getClass() + "#" + "detail", this.getWindow());
         } catch (Exception e) {
             LoggerHolder.get().error("FXMLの初期化に失敗しました", e);
         }
@@ -743,7 +743,7 @@ public class BattleLogController extends WindowController {
     @FXML
     void columnVisibleAggregate() {
         try {
-            TableTool.showVisibleSetting(this.aggregate, this.getClass().toString() + "#" + "aggregate",
+            TableTool.showVisibleSetting(this.aggregate, this.getClass() + "#" + "aggregate",
                     this.getWindow());
         } catch (Exception e) {
             LoggerHolder.get().error("FXMLの初期化に失敗しました", e);
@@ -756,10 +756,13 @@ public class BattleLogController extends WindowController {
     @FXML
     void script() {
         try {
-            InternalFXMLLoader.showWindow("logbook/gui/battlelog_script.fxml", this.getWindow(),
-                    "高度な集計", c -> {
-                        ((BattleLogScriptController) c).setData(this.filteredDetails);
-                    }, null);
+            InternalFXMLLoader.showWindow(
+                    "logbook/gui/battlelog_script.fxml",
+                    this.getWindow(),
+                    "高度な集計",
+                    c -> ((BattleLogScriptController) c).setData(this.filteredDetails),
+                    null
+            );
         } catch (Exception e) {
             LoggerHolder.get().error("FXMLの初期化に失敗しました", e);
         }
@@ -948,7 +951,7 @@ public class BattleLogController extends WindowController {
         this.chart.setData(value);
     }
 
-    private class UnitDialog extends DialogPane {
+    private static class UnitDialog extends DialogPane {
 
         @FXML
         private DatePicker from;

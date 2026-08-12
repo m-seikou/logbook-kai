@@ -53,7 +53,7 @@ import lombok.Getter;
 public class PhaseState {
 
     /** 連合艦隊 */
-    private CombinedType combinedType = CombinedType.未結成;
+    private final CombinedType combinedType;
 
     /** 連合艦隊での出撃 */
     private final boolean combined;
@@ -197,7 +197,7 @@ public class PhaseState {
      */
     public void applyAirBaseInject(IAirBaseAttack airBaseAttack) {
         if (airBaseAttack.getAirBaseInjection() != null) {
-            this.applyAirBaseAttack(Arrays.asList(airBaseAttack.getAirBaseInjection()));
+            this.applyAirBaseAttack(Collections.singletonList(airBaseAttack.getAirBaseInjection()));
         }
     }
 
@@ -637,8 +637,8 @@ public class PhaseState {
                         .sum();
                 List<Integer> damages = dfDamage.getValue();
                 List<Integer> critical = clMap.get(dfDamage.getKey());
-                Chara attacker = null;
-                Chara defender = null;
+                Chara attacker;
+                Chara defender;
 
                 if (atkfriend) {
                     if (isFriendlyBattle) {
@@ -1067,13 +1067,23 @@ public class PhaseState {
         /** ダメージ */
         private int damage;
 
-        /** ダメージ(各) */
+        /**
+         * ダメージ(各)
+         * 連撃など複数の要素が入る攻撃が有る
+         */
         private List<Integer> damages;
 
-        /** クリティカル(各) */
+        /**
+         * クリティカル(各)
+         * 2がクリティカル
+         * */
         private List<Integer> critical;
 
         /** 攻撃種別 */
         private AtType atType;
+
+        public boolean hasCritical(){
+            return this.getCritical().stream().anyMatch(c -> c == 2);
+        }
     }
 }

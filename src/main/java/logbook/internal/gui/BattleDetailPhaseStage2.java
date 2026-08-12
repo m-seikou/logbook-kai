@@ -15,9 +15,9 @@ import logbook.internal.LoggerHolder;
  */
 public class BattleDetailPhaseStage2 extends VBox {
 
-    private Stage2 stage2;
+    private final Stage2 stage2;
 
-    private String friendName;
+    private final String friendName;
 
     @FXML
     private Label fName;

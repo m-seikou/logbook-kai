@@ -39,7 +39,6 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -130,16 +129,16 @@ public class CaptureController extends WindowController {
     private ImageView image;
 
     /** 画像リスト */
-    private ObservableList<ImageData> images = FXCollections.observableArrayList();
+    private final ObservableList<ImageData> images = FXCollections.observableArrayList();
 
     /** 画像プレビュー */
-    private ObjectProperty<ImageData> preview = new SimpleObjectProperty<>();
+    private final ObjectProperty<ImageData> preview = new SimpleObjectProperty<>();
 
     /** スクリーンショット */
     private ScreenCapture sc;
 
     /** 周期キャプチャ */
-    private Timeline timeline = new Timeline();
+    private final Timeline timeline = new Timeline();
 
     /** 動画キャプチャ ステータス */
     private boolean processRunning;
@@ -164,13 +163,9 @@ public class CaptureController extends WindowController {
                 DirectoryChooser dc = new DirectoryChooser();
                 dc.setTitle("キャプチャの保存先");
                 // 覚えた保存先をセット
-                File initDir = Optional.ofNullable(AppConfig.get().getCaptureDir())
+                Optional.ofNullable(AppConfig.get().getCaptureDir())
                         .map(File::new)
-                        .filter(File::isDirectory)
-                        .orElse(null);
-                if (initDir != null) {
-                    dc.setInitialDirectory(initDir);
-                }
+                        .filter(File::isDirectory).ifPresent(dc::setInitialDirectory);
                 File file = dc.showDialog(this.getWindow());
                 if (file != null) {
                     this.directPath = file.toPath();
@@ -249,32 +244,32 @@ public class CaptureController extends WindowController {
     }
     
     @FXML
-    void cutNone(ActionEvent event) {
+    void cutNone() {
         this.sc.setCutRect(ScreenCapture.CutType.NONE.getAngle());
     }
 
     @FXML
-    void cutUnit(ActionEvent event) {
+    void cutUnit() {
         this.sc.setCutRect(ScreenCapture.CutType.UNIT.getAngle());
     }
 
     @FXML
-    void cutUnitWithoutShip(ActionEvent event) {
+    void cutUnitWithoutShip() {
         this.sc.setCutRect(ScreenCapture.CutType.UNIT_WITHOUT_SHIP.getAngle());
     }
 
     @FXML
-    void detect(ActionEvent event) {
+    void detect() {
         this.detectAction();
     }
 
     @FXML
-    void detectManual(ActionEvent event) {
+    void detectManual() {
         this.detectManualAction();
     }
 
     @FXML
-    void input(ActionEvent event) {
+    void input() {
         if (this.sc != null) {
             Rectangle rectangle = this.sc.getRectangle();
             RectangleBean bean = new RectangleBean(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
@@ -290,7 +285,7 @@ public class CaptureController extends WindowController {
     }
 
     @FXML
-    void cyclic(ActionEvent event) {
+    void cyclic() {
         // キャプチャ中であれば止める
         this.stopTimeLine();
         // 動画モード解除
@@ -308,7 +303,7 @@ public class CaptureController extends WindowController {
     }
 
     @FXML
-    void movie(ActionEvent event) {
+    void movie() {
         // キャプチャ中であれば止める
         this.stopTimeLine();
         // 連写モード解除
@@ -357,7 +352,7 @@ public class CaptureController extends WindowController {
                 this.timeline.setCycleCount(Animation.INDEFINITE);
                 this.timeline.getKeyFrames().clear();
                 this.timeline.getKeyFrames()
-                        .add(new KeyFrame(javafx.util.Duration.millis(100),
+                        .add(new KeyFrame(Duration.millis(100),
                                 this::captureAction));
                 this.timeline.play();
                 // キャプチャボタンテキストの変更
@@ -384,24 +379,28 @@ public class CaptureController extends WindowController {
     }
 
     @FXML
-    void save(ActionEvent event) {
+    void save() {
         try {
-            InternalFXMLLoader.showWindow("logbook/gui/capturesave.fxml", this.getWindow(), "キャプチャの保存", controller -> {
-                ((CaptureSaveController) controller).setItems(this.images);
-            }, null);
+            InternalFXMLLoader.showWindow(
+                    "logbook/gui/capturesave.fxml",
+                    this.getWindow(),
+                    "キャプチャの保存",
+                    controller -> ((CaptureSaveController) controller).setItems(this.images),
+                    null
+            );
         } catch (Exception ex) {
             LoggerHolder.get().error("キャプチャの保存に失敗しました", ex);
         }
     }
 
     @FXML
-    void setJpeg(ActionEvent event) {
+    void setJpeg() {
         this.sc.setType("jpg");
         AppConfig.get().setCaptureFormat("jpg");
     }
 
     @FXML
-    void setPng(ActionEvent event) {
+    void setPng() {
         this.sc.setType("png");
         AppConfig.get().setCaptureFormat("png");
     }
@@ -472,9 +471,10 @@ public class CaptureController extends WindowController {
             gc.setLineDashes(5, 5);
 
             // ドラッグの開始
-            canvas.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-                this.start = new Point2D(e.getX(), e.getY());
-            });
+            canvas.addEventHandler(
+                    MouseEvent.MOUSE_PRESSED,
+                    e -> this.start = new Point2D(e.getX(), e.getY())
+            );
             // ドラッグ中
             canvas.addEventFilter(MouseEvent.MOUSE_DRAGGED, e -> {
                 gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -493,7 +493,7 @@ public class CaptureController extends WindowController {
                 this.end = new Point2D(e.getX(), e.getY());
                 if (!this.start.equals(this.end)) {
 
-                    Optional<ButtonType> buttonType = Tools.Controls.alert(Alert.AlertType.CONFIRMATION,
+                    Optional<ButtonType> buttonType = Tools.Controls.alert(AlertType.CONFIRMATION,
                             "矩形選択",
                             "この範囲でよろしいですか？",
                             stage);
@@ -564,7 +564,7 @@ public class CaptureController extends WindowController {
     /**
      * ウインドウを閉じる時のアクション
      *
-     * @param event WindowEvent
+     * @param e WindowEvent
      */
     @Override
     protected void onWindowHidden(WindowEvent e) {
@@ -630,7 +630,7 @@ public class CaptureController extends WindowController {
             this.process = pb.start();
         } catch (Exception e) {
             this.stopProcess();
-            Tools.Controls.alert(AlertType.ERROR, "動画撮影に失敗しました", "設定が誤っている可能性があります。\n引数:" + args.toString(), e,
+            Tools.Controls.alert(AlertType.ERROR, "動画撮影に失敗しました", "設定が誤っている可能性があります。\n引数:" + args, e,
                     this.getWindow());
         }
     }
@@ -771,19 +771,19 @@ public class CaptureController extends WindowController {
         return ScreenCapture.detectScreenDevice(x, y);
     }
 
-    private static enum ButtonState {
+    private enum ButtonState {
 
         CAPTURE("キャプチャ", "start"),
         START("開始", "start"),
         STOP("停止", "stop");
 
         @Getter
-        private String name;
+        private final String name;
 
         @Getter
-        private String className;
+        private final String className;
 
-        private ButtonState(String name, String className) {
+        ButtonState(String name, String className) {
             this.name = name;
             this.className = className;
         }

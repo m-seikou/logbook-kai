@@ -145,9 +145,8 @@ public class ApiPortPort implements APIListenerSpi {
                 .setNdockMap(map);
         // 入渠中の艦娘
         NdockCollection.get()
-                .setNdockSet(map.entrySet()
+                .setNdockSet(map.values()
                         .stream()
-                        .map(Map.Entry::getValue)
                         .map(Ndock::getShipId)
                         .collect(Collectors.toCollection(LinkedHashSet::new)));
     }
@@ -177,7 +176,7 @@ public class ApiPortPort implements APIListenerSpi {
      */
     private void apiCombinedFlag(JsonObject object) {
         Integer combinedType;
-        Boolean combinedFlag;
+        boolean combinedFlag;
         if (object.containsKey("api_combined_flag")) {
             combinedType = JsonHelper.toInteger(object.getJsonNumber("api_combined_flag"));
         } else {

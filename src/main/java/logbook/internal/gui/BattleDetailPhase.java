@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,8 +12,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import logbook.bean.*;
@@ -208,21 +205,21 @@ public class BattleDetailPhase extends TitledPane {
             TitledPane pane = new TitledPane("対潜先制爆雷攻撃", new VBox());
             pane.setAnimated(false);
             pane.setExpanded(false);
-            pane.expandedProperty().addListener((ChangeListener<Boolean>) this::initializeDetailTSBK);
+            pane.expandedProperty().addListener(this::initializeDetailTSBK);
             this.detail.getChildren().add(pane);
         }
         if (!this.openingAttack.isEmpty()) {
             TitledPane pane = new TitledPane("開幕雷撃", new VBox());
             pane.setAnimated(false);
             pane.setExpanded(false);
-            pane.expandedProperty().addListener((ChangeListener<Boolean>) this::initializeDetailOpeningAttack);
+            pane.expandedProperty().addListener(this::initializeDetailOpeningAttack);
             this.detail.getChildren().add(pane);
         }
         if (!this.attackDetails.isEmpty()) {
             TitledPane pane = new TitledPane("詳細", new VBox());
             pane.setAnimated(false);
             pane.setExpanded(false);
-            pane.expandedProperty().addListener((ChangeListener<Boolean>) this::initializeDetail);
+            pane.expandedProperty().addListener(this::initializeDetail);
             this.detail.getChildren().add(pane);
         }
     }
@@ -285,6 +282,8 @@ public class BattleDetailPhase extends TitledPane {
             } else if (detail.getAtType().isTouch()) {
                 // 各種タッチ。効果が大きいため強調の意味も込めて
                 action.setStyle("-fx-background-color: #ffd0d0");
+            }else if(detail.hasCritical()){
+                action.setStyle("-fx-background-color: #d0ffff");
             }
             Chara attacker = detail.getAttacker();
             Chara defender = detail.getDefender();

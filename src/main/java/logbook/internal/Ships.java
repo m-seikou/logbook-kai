@@ -222,7 +222,7 @@ public class Ships {
                     mapper.enable(Feature.ALLOW_COMMENTS);
                     Map<String, List<ShipSupplementalInfo>> json = mapper.readValue(is, new TypeReference<Map<String, List<ShipSupplementalInfo>>>() {
                     });
-                    map = Optional.ofNullable(json.get("ships")).map(list -> list.stream().collect(Collectors.toMap(ship -> ship.getId(), ship -> ship)));
+                    map = Optional.ofNullable(json.get("ships")).map(list -> list.stream().collect(Collectors.toMap(ShipSupplementalInfo::getId, ship -> ship)));
                 } finally {
                     is.close();
                 }
@@ -524,9 +524,7 @@ public class Ships {
         List<SlotitemMst> items = getSlotItemMst(ship).collect(Collectors.toList());
         // 艦攻艦爆搭載艦
         boolean isPasedoCarrier = items.stream()
-                .filter(i -> i.is(SlotItemType.艦上攻撃機, SlotItemType.艦上爆撃機))
-                .findAny()
-                .isPresent();
+                .anyMatch(i -> i.is(SlotItemType.艦上攻撃機, SlotItemType.艦上爆撃機));
         // 火力
         int karyoku = ship.getKaryoku().get(0);
 
@@ -703,7 +701,7 @@ public class Ships {
                 // 制空値に対する熟練度ボーナス
                 local += airSuperiorityBonus(itemMst, item);
             }
-            value += local;
+            value += (int) local;
         }
         return value;
     }
@@ -885,11 +883,9 @@ public class Ships {
         Map<Integer, SlotItem> itemMap = SlotItemCollection.get()
                 .getSlotitemMap();
         // 艦娘から装備を取り出すFunction
-        Function<Ship, Stream<SlotItem>> toSlotItem = ship -> {
-            return Stream.concat(ship.getSlot().stream(), Stream.of(ship.getSlotEx()))
-                    .map(itemMap::get)
-                    .filter(Objects::nonNull);
-        };
+        Function<Ship, Stream<SlotItem>> toSlotItem = ship -> Stream.concat(ship.getSlot().stream(), Stream.of(ship.getSlotEx()))
+                .map(itemMap::get)
+                .filter(Objects::nonNull);
 
         //  索敵スコア＝(装備倍率×装備索敵値)の和＋√(各艦娘の素索敵)の和−[0.4×司令部レベル(端数切り上げ)]＋2×(6−出撃艦数)
 
@@ -927,7 +923,7 @@ public class Ships {
 
     /**
      * 触接開始率
-     * 参考 http://wikiwiki.jp/kancolle/?%B9%D2%B6%F5%C0%EF
+     * @see "https://wikiwiki.jp/kancolle/?%B9%D2%B6%F5%C0%EF"
      *
      * @param ships 艦娘達
      * @return 触接開始率
@@ -1086,7 +1082,7 @@ public class Ships {
      * 射程のテキスト表記
      *
      * @param leng leng
-     * @return
+     * @return String
      */
     public static String lengText(Integer leng) {
         if (leng == null)
@@ -1271,8 +1267,8 @@ public class Ships {
                     .filter(item -> {
                         if (Items.isAircraft(item) && excludeEmptyAircraft) {
                             // 航空機なら搭載数が1以上のときのみ加算する
-                            Integer onSlot = (index < ship.getOnslot().size()) ? ship.getOnslot().get(index) : -1;
-                            return onSlot.intValue() > 0;
+                            int onSlot = (index < ship.getOnslot().size()) ? ship.getOnslot().get(index) : -1;
+                            return onSlot > 0;
                         } else {
                             // それ以外は常に加算
                             return true;
@@ -1285,7 +1281,7 @@ public class Ships {
 
         return list.stream()
                 .map(mapper)
-                .mapToInt(i -> i.intValue())
+                .mapToInt(i -> i)
                 .sum();
     }
 
