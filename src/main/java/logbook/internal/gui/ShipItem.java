@@ -959,7 +959,7 @@ public class ShipItem {
         shipItem.setRaisou(ship.getRaisou().get(0) - Ships.sumItemParam(ship, SlotitemMst::getRaig));
         shipItem.setTaiku(ship.getTaiku().get(0) - Ships.sumItemParam(ship, SlotitemMst::getTyku));
         shipItem.setLucky(ship.getLucky().get(0) - Ships.sumItemParam(ship, SlotitemMst::getLuck));
-        shipItem.setMaxhp(ship.getMaxhp());
+        shipItem.setMaxhp(ship.getMaxHp());
         shipItem.setSoukou(ship.getSoukou().get(0) - Ships.sumItemParam(ship, SlotitemMst::getSouk));
         // 装備からではなく定義から計算する（念のため従来の計算方法も上に残す）
         Ships.shipMst(ship).filter(s -> ship.getKyouka() != null && ship.getKyouka().size() >= 5).ifPresent((mst) -> {

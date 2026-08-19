@@ -301,7 +301,7 @@ public class Ships {
      * @return 撃沈状態の場合true
      */
     public static boolean isLost(Chara chara) {
-        return chara.getNowhp() <= 0;
+        return chara.getNowHp() <= 0;
     }
 
     /**
@@ -1203,7 +1203,7 @@ public class Ships {
      * @return HP割合
      */
     private static double hpPer(Chara chara) {
-        return (double) chara.getNowhp() / (double) chara.getMaxhp();
+        return (double) chara.getNowHp() / (double) chara.getMaxHp();
     }
 
     /**

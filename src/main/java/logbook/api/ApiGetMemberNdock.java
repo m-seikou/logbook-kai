@@ -45,9 +45,9 @@ public class ApiGetMemberNdock implements APIListenerSpi {
             before.stream()
                     .map(ShipCollection.get().getShipMap()::get)
                     .filter(Objects::nonNull)
-                    .filter(ship -> ship.getNowhp() < ship.getMaxhp())
+                    .filter(ship -> ship.getNowHp() < ship.getMaxHp())
                     .forEach(ship -> {
-                        ship.setNowhp(ship.getMaxhp());
+                        ship.setNowHp(ship.getMaxHp());
                         ship.setNdockTime(0);
                         if (ship.getCond() < 40) {
                             ship.setCond(40);

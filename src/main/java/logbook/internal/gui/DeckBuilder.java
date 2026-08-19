@@ -268,7 +268,7 @@ public class DeckBuilder {
             this.id = ship.getShipId();
             this.lv = ship.getLv();
             this.luck = ship.getLucky().get(0);
-            this.hp = ship.getMaxhp();
+            this.hp = ship.getMaxHp();
             this.asw = ship.getTaisen().get(0);
             this.exa = !ship.getSlotEx().equals(0);
             this.items = new TreeMap<>();
@@ -295,7 +295,7 @@ public class DeckBuilder {
             lv = ship.getLv();
             luck = ship.getLucky().get(0);
             items = new TreeMap<>();
-            hp = ship.getMaxhp();
+            hp = ship.getMaxHp();
             LoggerHolder.get().debug(ship);
             asw = ship.getTaisen().get(0);
             exa = !ship.getSlotEx().equals(0);

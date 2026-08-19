@@ -27,25 +27,25 @@ public interface Chara extends Cloneable {
      * HPを取得します。
      * @return HP
      */
-    Integer getNowhp();
+    Integer getNowHp();
 
     /**
      * HPを設定します。
-     * @param nowhp HP
+     * @param nowHp HP
      */
-    void setNowhp(Integer nowhp);
+    void setNowHp(Integer nowHp);
 
     /**
      * 最大HPを取得します。
      * @return 最大HP
      */
-    Integer getMaxhp();
+    Integer getMaxHp();
 
     /**
      * 最大HPを設定します。
-     * @param maxhp 最大HP
+     * @param maxHp 最大HP
      */
-    void setMaxhp(Integer maxhp);
+    void setMaxHp(Integer maxHp);
 
     /**
      * 装備を取得します。

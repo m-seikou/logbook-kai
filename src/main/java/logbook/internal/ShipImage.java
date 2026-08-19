@@ -246,7 +246,7 @@ class ShipImage {
                 } else if (isEscape) {
                     layers.add(ESCAPE_BADGE);
                     gc.applyEffect(new ColorAdjust(0, -1, 0, 0));
-                } else if(chara.getMaxhp().equals(Chara.HP_N_A)){
+                } else if(chara.getMaxHp().equals(Chara.HP_N_A)){
                     //do nothing
                 } else if (Ships.isSlightDamage(chara)) {
                     layers.add(SLIGHT_DAMAGE_BADGE);
@@ -377,7 +377,7 @@ class ShipImage {
         double w = canvas.getWidth();
         double h = canvas.getHeight();
         double gaugeWidth = 7;
-        double hpPer = (double) chara.getNowhp() / (double) chara.getMaxhp();
+        double hpPer = (double) chara.getNowHp() / (double) chara.getMaxHp();
         gc.drawImage(createGauge(gaugeWidth, h, hpPer, ShipImage::hpGaugeColor, HPGAUGE_CACHE), w - gaugeWidth, 0);
     }
 

@@ -52,28 +52,28 @@ public class BattleTypes {
          *
          * @return api_f_nowhps
          */
-        List<Integer> getFNowhps();
+        List<Integer> getFNowHps();
 
         /**
          * api_f_maxhpsを取得します。
          *
          * @return api_f_maxhps
          */
-        List<Integer> getFMaxhps();
+        List<Integer> getFMaxHps();
 
         /**
          * api_e_nowhpsを取得します。
          *
          * @return api_e_nowhps
          */
-        List<Integer> getENowhps();
+        List<Integer> getENowHps();
 
         /**
          * api_e_maxhpsを取得します。
          *
          * @return api_e_maxhps
          */
-        List<Integer> getEMaxhps();
+        List<Integer> getEMaxHps();
 
         /**
          * api_eSlotを取得します。
@@ -264,14 +264,14 @@ public class BattleTypes {
          *
          * @return api_f_nowhps_combined
          */
-        List<Integer> getFNowhpsCombined();
+        List<Integer> getFNowHpsCombined();
 
         /**
          * api_f_maxhps_combinedを取得します。
          *
          * @return api_f_maxhps_combined
          */
-        List<Integer> getFMaxhpsCombined();
+        List<Integer> getFMaxHpsCombined();
 
         /**
          * api_fParam_combinedを取得します。
@@ -301,14 +301,14 @@ public class BattleTypes {
          *
          * @return api_e_nowhps_combined
          */
-        List<Integer> getENowhpsCombined();
+        List<Integer> getENowHpsCombined();
 
         /**
          * api_e_maxhps_combinedを取得します。
          *
          * @return api_e_maxhps_combined
          */
-        List<Integer> getEMaxhpsCombined();
+        List<Integer> getEMaxHpsCombined();
 
         /**
          * api_ship_ke_combinedを取得します。
@@ -1671,14 +1671,14 @@ public class BattleTypes {
         private List<Integer> shipLv;
 
         /**
-         * api_nowhps
+         * api_nowHps
          */
-        private List<Integer> nowhps;
+        private List<Integer> nowHps;
 
         /**
-         * api_maxhps
+         * api_maxHps
          */
-        private List<Integer> maxhps;
+        private List<Integer> maxHps;
 
         /**
          * api_Slot
@@ -1702,8 +1702,8 @@ public class BattleTypes {
                     .setInteger("api_production_type", bean::setProductionType)
                     .setIntegerList("api_ship_id", bean::setShipId)
                     .setIntegerList("api_ship_lv", bean::setShipLv)
-                    .setIntegerList("api_nowhps", bean::setNowhps)
-                    .setIntegerList("api_maxhps", bean::setMaxhps)
+                    .setIntegerList("api_nowhps", bean::setNowHps)
+                    .setIntegerList("api_maxhps", bean::setMaxHps)
                     .set("api_Slot", bean::setSlot, JsonHelper.toList(JsonHelper::toIntegerList))
                     .set("api_Param", bean::setParam, JsonHelper.toList(JsonHelper::toIntegerList));
             return bean;

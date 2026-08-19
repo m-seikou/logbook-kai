@@ -68,10 +68,10 @@ public class FleetTabShipPane extends HBox {
                 .orElse("");
         this.name.setText(name);
         this.level.setText("(Lv" + this.ship.getLv() + ")");
-        this.hp.setText(this.ship.getNowhp() + "/" + this.ship.getMaxhp());
+        this.hp.setText(this.ship.getNowHp() + "/" + this.ship.getMaxHp());
         this.supply.setImage(Ships.supplyGaugeImage(this.ship));
         this.cond.setText(this.ship.getCond() + "cond.");
-        if (this.ship.getNowhp() == this.ship.getMaxhp()) {
+        if (this.ship.getNowHp() == this.ship.getMaxHp()) {
             this.hp.getStyleClass().add("hp-max");
         }
         ObservableList<String> styleClass = this.cond.getStyleClass();

@@ -321,8 +321,8 @@ public class PhaseState {
                     f.setShipId(friendlyInfo.getShipId().get(i));
                     f.setLv(friendlyInfo.getShipLv().get(i));
                     f.setSlot(friendlyInfo.getSlot().get(i));
-                    f.setMaxhp(friendlyInfo.getMaxhps().get(i));
-                    f.setNowhp(friendlyInfo.getNowhps().get(i));
+                    f.setMaxHp(friendlyInfo.getMaxHps().get(i));
+                    f.setNowHp(friendlyInfo.getNowHps().get(i));
 
                     this.afterFriendly.add(f);
                 }
@@ -756,31 +756,31 @@ public class PhaseState {
      * @param b 戦闘
      */
     private void setInitialHp(IBattle b) {
-        for (int i = 0, s = b.getFMaxhps().size(); i < s; i++) {
-            if (b.getFMaxhps().get(i) == null) {
+        for (int i = 0, s = b.getFMaxHps().size(); i < s; i++) {
+            if (b.getFMaxHps().get(i) == null) {
                 //潜水(空)マス対応
-                this.afterEnemy.get(i).setMaxhp(Chara.HP_N_A);
-                this.afterEnemy.get(i).setNowhp(Chara.HP_N_A);
+                this.afterEnemy.get(i).setMaxHp(Chara.HP_N_A);
+                this.afterEnemy.get(i).setNowHp(Chara.HP_N_A);
             }
-            if (b.getFMaxhps().get(i) == -1) {
+            if (b.getFMaxHps().get(i) == -1) {
                 continue;
             }
             if (this.afterFriend.get(i) != null) {
-                this.afterFriend.get(i).setMaxhp(b.getFMaxhps().get(i));
-                this.afterFriend.get(i).setNowhp(b.getFNowhps().get(i));
+                this.afterFriend.get(i).setMaxHp(b.getFMaxHps().get(i));
+                this.afterFriend.get(i).setNowHp(b.getFNowHps().get(i));
             }
         }
-        for (int i = 0, s = b.getEMaxhps().size(); i < s; i++) {
-            if (b.getEMaxhps().get(i) == -1) {
+        for (int i = 0, s = b.getEMaxHps().size(); i < s; i++) {
+            if (b.getEMaxHps().get(i) == -1) {
                 continue;
             }
             if (this.afterEnemy.get(i) != null) {
-                this.afterEnemy.get(i).setMaxhp(b.getEMaxhps().get(i));
-                this.afterEnemy.get(i).setNowhp(b.getENowhps().get(i));
+                this.afterEnemy.get(i).setMaxHp(b.getEMaxHps().get(i));
+                this.afterEnemy.get(i).setNowHp(b.getENowHps().get(i));
             }
         }
         if (b.isICombinedBattle()) {
-            List<Integer> fNowHps = b.asICombinedBattle().getFNowhpsCombined();
+            List<Integer> fNowHps = b.asICombinedBattle().getFNowHpsCombined();
             if (fNowHps != null) {
                 for (int i = 0, s = fNowHps.size(); i < s; i++) {
                     if (fNowHps.get(i) == -1) {
@@ -788,14 +788,14 @@ public class PhaseState {
                     }
                     Chara chara = this.afterFriendCombined.get(i);
                     if (chara != null) {
-                        chara.setNowhp(fNowHps.get(i));
+                        chara.setNowHp(fNowHps.get(i));
                     }
                 }
             }
         }
         if (b.isICombinedEcBattle()) {
-            List<Integer> eMaxHps = b.asICombinedEcBattle().getEMaxhpsCombined();
-            List<Integer> eNowHps = b.asICombinedEcBattle().getENowhpsCombined();
+            List<Integer> eMaxHps = b.asICombinedEcBattle().getEMaxHpsCombined();
+            List<Integer> eNowHps = b.asICombinedEcBattle().getENowHpsCombined();
             if (eNowHps != null) {
                 for (int i = 0, s = eNowHps.size(); i < s; i++) {
                     if (eNowHps.get(i) == -1) {
@@ -803,8 +803,8 @@ public class PhaseState {
                     }
                     Chara chara = this.afterEnemyCombined.get(i);
                     if (chara != null) {
-                        chara.setMaxhp(eMaxHps.get(i));
-                        chara.setNowhp(eNowHps.get(i));
+                        chara.setMaxHp(eMaxHps.get(i));
+                        chara.setNowHp(eNowHps.get(i));
                     }
                 }
             }
@@ -819,7 +819,7 @@ public class PhaseState {
      */
     private void damage(Chara defender, int damage) {
         int nowHp;
-        if (defender.getNowhp() - damage <= 0 && defender.isShip()) {
+        if (defender.getNowHp() - damage <= 0 && defender.isShip()) {
             Ship ship = defender.asShip();
             // 最初に消費される応急修理要員
             Optional<SlotitemMst> mst = Stream.concat(Stream.of(ship.getSlotEx()), ship.getSlot().stream())
@@ -833,19 +833,19 @@ public class PhaseState {
                 if (mst.get().getName().equals("応急修理女神")) {
                     // 応急修理女神
                     // 女神発動では、艦の最大HPに回復する
-                    nowHp = defender.getMaxhp();
+                    nowHp = defender.getMaxHp();
                 } else {
                     // 応急修理要員
                     // 要員発動では、艦の最大HPの20%に回復する(小数点以下切り捨て)
-                    nowHp = (int) ((double) defender.getMaxhp() * 0.2D);
+                    nowHp = (int) ((double) defender.getMaxHp() * 0.2D);
                 }
             } else {
-                nowHp = defender.getNowhp() - damage;
+                nowHp = defender.getNowHp() - damage;
             }
         } else {
-            nowHp = defender.getNowhp() - damage;
+            nowHp = defender.getNowHp() - damage;
         }
-        defender.setNowhp(nowHp);
+        defender.setNowHp(nowHp);
     }
 
     /**
@@ -914,7 +914,7 @@ public class PhaseState {
                         : defenderFleetCombined.get(index.get(i).get(j) - 6);
                 int damage = (int) ydam.get(i).get(j).doubleValue();
 
-                defender.setNowhp(defender.getNowhp() - damage);
+                defender.setNowHp(defender.getNowHp() - damage);
 
                 this.addDetail(attacker, defender, damage, Collections.singletonList(damage), Collections.singletonList(critical.get(i).get(j)),
                         SortieAtTypeRaigeki.開幕雷撃);
@@ -977,7 +977,7 @@ public class PhaseState {
                         : defenderFleetCombined.get(index.get(i) - 6);
                 int damage = (int) ydam.get(i).doubleValue();
 
-                defender.setNowhp(defender.getNowhp() - damage);
+                defender.setNowHp(defender.getNowHp() - damage);
 
                 this.addDetail(attacker, defender, damage, Collections.singletonList(damage), critical,
                         SortieAtTypeRaigeki.通常雷撃);
@@ -1010,7 +1010,7 @@ public class PhaseState {
     public double friendTotalHp() {
         return Stream.concat(this.afterFriend.stream(), this.afterFriendCombined.stream())
                 .filter(Objects::nonNull)
-                .mapToInt(Chara::getNowhp)
+                .mapToInt(Chara::getNowHp)
                 .map(hp -> Math.max(hp, 0))
                 .sum();
     }
@@ -1023,7 +1023,7 @@ public class PhaseState {
     public double enemyTotalHp() {
         return Stream.concat(this.afterEnemy.stream(), this.afterEnemyCombined.stream())
                 .filter(Objects::nonNull)
-                .mapToInt(Chara::getNowhp)
+                .mapToInt(Chara::getNowHp)
                 .map(hp -> Math.max(hp, 0))
                 .sum();
     }
@@ -1036,7 +1036,7 @@ public class PhaseState {
     public int friendAliveCount() {
         return (int) Stream.concat(this.afterFriend.stream(), this.afterFriendCombined.stream())
                 .filter(Objects::nonNull)
-                .mapToInt(Chara::getNowhp)
+                .mapToInt(Chara::getNowHp)
                 .filter(hp -> hp > 0)
                 .count();
     }
@@ -1049,7 +1049,7 @@ public class PhaseState {
     public int enemydAliveCount() {
         return (int) Stream.concat(this.afterEnemy.stream(), this.afterEnemyCombined.stream())
                 .filter(Objects::nonNull)
-                .mapToInt(Chara::getNowhp)
+                .mapToInt(Chara::getNowHp)
                 .filter(hp -> hp > 0)
                 .count();
     }

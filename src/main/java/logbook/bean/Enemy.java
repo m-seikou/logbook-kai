@@ -21,10 +21,10 @@ public class Enemy implements Chara, Serializable, Cloneable {
     private Integer lv;
 
     /** HP */
-    private Integer nowhp;
+    private Integer nowHp;
 
     /** 最大HP */
-    private Integer maxhp;
+    private Integer maxHp;
 
     /** 装備 */
     private List<Integer> slot;

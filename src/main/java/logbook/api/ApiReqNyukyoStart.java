@@ -25,7 +25,7 @@ public class ApiReqNyukyoStart implements APIListenerSpi {
                 .clone();
 
         if ("1".equals(req.getParameter("api_highspeed"))) {
-            ship.setNowhp(ship.getMaxhp());
+            ship.setNowHp(ship.getMaxHp());
             ship.setNdockTime(0);
             if (ship.getCond() < 40) {
                 ship.setCond(40);

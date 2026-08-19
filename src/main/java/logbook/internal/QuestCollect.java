@@ -152,7 +152,7 @@ public class QuestCollect {
                 e.stream()
                         .filter(Objects::nonNull)
                         // 撃沈したか？
-                        .filter(o -> o.getNowhp() <= 0)
+                        .filter(o -> o.getNowHp() <= 0)
                         // 艦種に変換
                         .map(Ships::stype)
                         .map(o -> o.orElse(null))

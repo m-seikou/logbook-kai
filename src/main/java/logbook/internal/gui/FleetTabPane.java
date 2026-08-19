@@ -1,8 +1,6 @@
 package logbook.internal.gui;
 
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -16,11 +14,8 @@ import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 import javafx.beans.Observable;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.css.PseudoClass;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -42,7 +37,6 @@ import logbook.internal.Ships;
 import logbook.plugin.gui.FleetTabRemark;
 import logbook.plugin.gui.Plugin;
 import logbook.plugin.gui.Updateable;
-import lombok.val;
 
 /**
  * 艦隊タブ
@@ -431,7 +425,7 @@ public class FleetTabPane extends ScrollPane {
         } else if (this.shipList.stream().anyMatch(Ships::isSlightDamage)) {
             // 小破時
             left = Optional.ofNullable(conf.getTabColorSlightDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#FFEB5C");
-        } else if (this.shipList.stream().anyMatch(s -> s.getNowhp().equals(s.getMaxhp()))) {
+        } else if (this.shipList.stream().anyMatch(s -> s.getNowHp().equals(s.getMaxHp()))) {
             // 健在時
             left = Optional.ofNullable(conf.getTabColorLessThanSlightDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#D0EEFF");
         } else {

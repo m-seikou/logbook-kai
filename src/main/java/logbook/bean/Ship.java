@@ -37,10 +37,10 @@ public class Ship implements Chara, Serializable, Cloneable {
     private List<Integer> exp;
 
     /** HP */
-    private Integer nowhp;
+    private Integer nowHp;
 
     /** 最大HP */
-    private Integer maxhp;
+    private Integer maxHp;
 
     /** 速力 */
     private Integer soku;
@@ -193,8 +193,8 @@ public class Ship implements Chara, Serializable, Cloneable {
                 .setInteger("api_ship_id", bean::setShipId)
                 .setInteger("api_lv", bean::setLv)
                 .setIntegerList("api_exp", bean::setExp)
-                .setInteger("api_nowhp", bean::setNowhp)
-                .setInteger("api_maxhp", bean::setMaxhp)
+                .setInteger("api_nowhp", bean::setNowHp)
+                .setInteger("api_maxhp", bean::setMaxHp)
                 .setInteger("api_soku", bean::setSoku)
                 .setInteger("api_leng", bean::setLeng)
                 .setIntegerList("api_slot", bean::setSlot)
