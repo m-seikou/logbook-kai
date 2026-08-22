@@ -283,7 +283,7 @@ public class BattleDetailPhase extends TitledPane {
                 // 各種タッチ。効果が大きいため強調の意味も込めて
                 action.setStyle("-fx-background-color: #ffd0d0");
             }else if(detail.hasCritical()){
-                action.setStyle("-fx-background-color: #d0ffff");
+                action.setStyle("-fx-background-color: #ffffd0");
             }
             Chara attacker = detail.getAttacker();
             Chara defender = detail.getDefender();
