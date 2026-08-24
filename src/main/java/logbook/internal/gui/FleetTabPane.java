@@ -262,8 +262,8 @@ public class FleetTabPane extends ScrollPane {
         this.initializeRemarkPlugin();
         this.updateRemarkPlugin(this.port);
         // 索敵係数変更時のイベント追加
+        branchCoefficientChoice.valueProperty().addListener(this::changeBranchCoefficientChoice);
         branchCoefficientChoice.setValue(branchCoefficientChoice.getItems().get(0));
-        branchCoefficientChoice.getSelectionModel().selectedItemProperty().addListener(this::changeBranchCoefficientChoice);
     }
 
     /**
@@ -275,6 +275,7 @@ public class FleetTabPane extends ScrollPane {
      */
     void changeBranchCoefficientChoice(Observable observable, String oldValue, String newValue) {
         try {
+            LoggerHolder.get().info("分岐点係数を変更しました");
             this.branchCoefficient = Integer.parseInt(newValue.substring(0, 1));
             this.setDecision33();
         } catch (NumberFormatException e) {
@@ -418,28 +419,28 @@ public class FleetTabPane extends ScrollPane {
         AppConfig conf = AppConfig.get();
         if (this.shipList.stream().anyMatch(Ships::isBadlyDamage)) {
             // 大破時
-            left = Optional.ofNullable(conf.getTabColorBadlyDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#FF655C");
+            left = Optional.ofNullable(conf.getTabColorBadlyDamage()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#FF655C");
         } else if (this.shipList.stream().anyMatch(Ships::isHalfDamage)) {
             // 中破時
-            left = Optional.ofNullable(conf.getTabColorHalfDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#FFBC5C");
+            left = Optional.ofNullable(conf.getTabColorHalfDamage()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#FFBC5C");
         } else if (this.shipList.stream().anyMatch(Ships::isSlightDamage)) {
             // 小破時
-            left = Optional.ofNullable(conf.getTabColorSlightDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#FFEB5C");
+            left = Optional.ofNullable(conf.getTabColorSlightDamage()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#FFEB5C");
         } else if (this.shipList.stream().anyMatch(s -> s.getNowHp().equals(s.getMaxHp()))) {
             // 健在時
-            left = Optional.ofNullable(conf.getTabColorLessThanSlightDamage()).map(String::trim).filter(color -> color.length() > 0).orElse("#D0EEFF");
+            left = Optional.ofNullable(conf.getTabColorLessThanSlightDamage()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#D0EEFF");
         } else {
             // 無傷時
-            left = Optional.ofNullable(conf.getTabColorNoDamage()).map(String::trim).filter(color -> color.length() > 0).orElse(null);
+            left = Optional.ofNullable(conf.getTabColorNoDamage()).map(String::trim).filter(color -> !color.isEmpty()).orElse(null);
         }
         if (this.shipList.stream()
                 .anyMatch(ship -> !ship.getFuel().equals(Ships.shipMst(ship).map(ShipMst::getFuelMax).orElse(0)) ||
                         !ship.getBull().equals(Ships.shipMst(ship).map(ShipMst::getBullMax).orElse(0)))) {
             // 未補給時
-            right = Optional.ofNullable(conf.getTabColorNeedRefuel()).map(String::trim).filter(color -> color.length() > 0).orElse("#FFF030");
+            right = Optional.ofNullable(conf.getTabColorNeedRefuel()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#FFF030");
         } else if (this.port.getId() > 1 && this.port.getMission().get(0) == 0L && (this.port.getId() != 2 || !AppCondition.get().isCombinedFlag())) {
             // 遠征未出撃
-            right = Optional.ofNullable(conf.getTabColorNoMission()).map(String::trim).filter(color -> color.length() > 0).orElse("#87CEFA");
+            right = Optional.ofNullable(conf.getTabColorNoMission()).map(String::trim).filter(color -> !color.isEmpty()).orElse("#87CEFA");
         } else {
             right = null;
         }
